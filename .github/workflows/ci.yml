@@ -1,0 +1,20 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - name: Testes, demo e gráfico
+        run: |
+          chmod +x bin/ara824
+          go vet ./...
+          go test ./... -count=1
+          ./bin/ara824 demo
+          ./bin/ara824 meme "Eu disse que ia dormir cedo" "Só mais um episódio" /tmp/meme-824.svg
+          ./bin/ara824 piada
+          ./bin/ara824 grafico /tmp/ara824-grafico.svg
+          diff assets/grafico.svg /tmp/ara824-grafico.svg
